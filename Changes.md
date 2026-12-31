@@ -3,6 +3,24 @@
 This file collects the changes in the firmware that affect the APIs or how the
 car drives. Entries below "Inherited from WingFlight" predate the Gripora fork.
 
+## Save, Arming and ESC Telemetry Fixes
+
+Ported from WingFlight PR #340 (originally from Rotorflight). No MSP layout or
+settings changes.
+
+- A board with untouched defaults no longer restarts endlessly after a firmware
+  update that changes a parameter group version: the new defaults are now
+  written (`src/main/config/config_eeprom.c`).
+- A setting set back to its old value after an adjustment made while armed is
+  saved again, instead of being taken for unchanged
+  (`src/main/config/config_eeprom.c`).
+- `MSP_REBOOT` and `MSP_SET_PASSTHROUGH` are answered with an error while armed.
+  They restarted the board or took over the motor outputs while driving
+  (`src/main/msp/msp.c`).
+- XDFLY, OMPHOBBY and ZTW ESC telemetry becomes invalid about 5 seconds after
+  the ESC stops sending, instead of keeping the last values forever
+  (`src/main/sensors/esc_sensor.c`).
+
 ## Gyro Check Under the Mode Override
 
 The setup wizards (Configurator and the Ethos Lua suite) ask the driver to
