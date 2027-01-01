@@ -448,6 +448,17 @@ drive_aids_unittest_SRC := \
         $(USER_DIR)/pg/drive_aids.c \
         $(USER_DIR)/pg/pg.c
 
+esc_sensor_unittest_SRC := \
+        $(USER_DIR)/sensors/esc_sensor.c \
+        $(USER_DIR)/common/crc.c \
+        $(USER_DIR)/common/filter.c \
+        $(USER_DIR)/common/maths.c \
+        $(USER_DIR)/common/streambuf.c
+
+esc_sensor_unittest_DEFINES := \
+        USE_ESC_SENSOR= \
+        '__packed=__attribute__((packed))'
+
 fbus_sensor_unittest_SRC := \
         $(USER_DIR)/drivers/fbus_sensor.c
 
